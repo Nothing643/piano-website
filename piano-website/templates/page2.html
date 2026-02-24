@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Neon Piano{% endblock %}
+
+{% block content %}
+<main class="neon-stage">
+    <section class="page2-header">
+        <p class="eyebrow">Live Synth Session</p>
+        <h1>Neon Electric Piano</h1>
+        <p class="subtitle">Modern stage view with bigger keys and a centered instrument layout.</p>
+        <div class="pill-row">
+            <span class="pill">13-Key Layout</span>
+            <span class="pill">Desktop + Mobile</span>
+            <span class="pill">FM Synth Engine</span>
+        </div>
+    </section>
+
+    <section class="stage-panel">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="piano-shell">
+            <div class="piano-keys" aria-label="Neon piano keyboard">
+                <div class="key white" data-note="c4">C</div>
+                <div class="key black" data-note="c#4">C#</div>
+                <div class="key white" data-note="d4">D</div>
+                <div class="key black" data-note="d#4">D#</div>
+                <div class="key white" data-note="e4">E</div>
+                <div class="key white" data-note="f4">F</div>
+                <div class="key black" data-note="f#4">F#</div>
+                <div class="key white" data-note="g4">G</div>
+                <div class="key black" data-note="g#4">G#</div>
+                <div class="key white" data-note="a4">A</div>
+                <div class="key black" data-note="a#4">A#</div>
+                <div class="key white" data-note="b4">B</div>
+                <div class="key white" data-note="c5">C</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="play-hint">
+        <p>Play with mouse or keyboard:</p>
+        <p class="keys-line"><kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd><kbd>F</kbd><kbd>T</kbd><kbd>G</kbd><kbd>Y</kbd><kbd>H</kbd><kbd>U</kbd><kbd>J</kbd><kbd>K</kbd></p>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Classic Piano{% endblock %}
+
+{% block content %}
+<div class="piano-page">
+    <header class="piano-header">
+        <span class="piano-badge">Piano 1</span>
+        <h1>Classic Grand</h1>
+        <p class="tagline">Warm tone - Reverb - Play with keys <kbd>A</kbd>-<kbd>K</kbd> or click</p>
+    </header>
+
+    <div class="piano-container page1">
+        <div class="piano-frame">
+            <div class="piano-body">
+                <div class="piano-keys">
+                    <div class="key white" data-note="c4"><span>C</span></div>
+                    <div class="key black" data-note="c#4"><span>C#</span></div>
+                    <div class="key white" data-note="d4"><span>D</span></div>
+                    <div class="key black" data-note="d#4"><span>D#</span></div>
+                    <div class="key white" data-note="e4"><span>E</span></div>
+                    <div class="key white" data-note="f4"><span>F</span></div>
+                    <div class="key black" data-note="f#4"><span>F#</span></div>
+                    <div class="key white" data-note="g4"><span>G</span></div>
+                    <div class="key black" data-note="g#4"><span>G#</span></div>
+                    <div class="key white" data-note="a4"><span>A</span></div>
+                    <div class="key black" data-note="a#4"><span>A#</span></div>
+                    <div class="key white" data-note="b4"><span>B</span></div>
+                    <div class="key white" data-note="c5"><span>C</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

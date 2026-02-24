@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Forest Melodies{% endblock %}
+
+{% block content %}
+<main class="forest-stage">
+    <section class="forest-hero">
+        <p class="eyebrow">Rainwood Session</p>
+        <h1>Forest Melodies</h1>
+        <p class="subtitle">A woodland-inspired layout with earthy tones, mist glow, and warm organic keys.</p>
+        <div class="badge-row">
+            <span class="badge">Wood Tone</span>
+            <span class="badge">Nature Ambience</span>
+            <span class="badge">Keyboard Ready</span>
+        </div>
+    </section>
+
+    <section class="forest-panel">
+        <div class="forest-mist" aria-hidden="true"></div>
+        <div class="forest-shell">
+            <div class="piano-keys" aria-label="Forest piano keyboard">
+                <div class="key white" data-note="c4">Do</div>
+                <div class="key black" data-note="c#4">Do#</div>
+                <div class="key white" data-note="d4">Re</div>
+                <div class="key black" data-note="d#4">Re#</div>
+                <div class="key white" data-note="e4">Mi</div>
+                <div class="key white" data-note="f4">Fa</div>
+                <div class="key black" data-note="f#4">Fa#</div>
+                <div class="key white" data-note="g4">Sol</div>
+                <div class="key black" data-note="g#4">Sol#</div>
+                <div class="key white" data-note="a4">La</div>
+                <div class="key black" data-note="a#4">La#</div>
+                <div class="key white" data-note="b4">Si</div>
+                <div class="key white" data-note="c5">Do</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="forest-hint">
+        <p>Play with mouse or keyboard:</p>
+        <p class="keys-line"><kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd><kbd>F</kbd><kbd>T</kbd><kbd>G</kbd><kbd>Y</kbd><kbd>H</kbd><kbd>U</kbd><kbd>J</kbd><kbd>K</kbd></p>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Piano Playground{% endblock %}
+
+{% block content %}
+<main class="home">
+
+    <!-- HERO -->
+    <section class="hero">
+        <!-- Animated floating piano keys background -->
+        <div class="hero-keys-bg" aria-hidden="true">
+            <span class="float-key k1"></span>
+            <span class="float-key k2"></span>
+            <span class="float-key k3"></span>
+            <span class="float-key k4"></span>
+            <span class="float-key k5"></span>
+            <span class="float-key k6"></span>
+            <span class="float-key k7"></span>
+            <span class="float-key k8"></span>
+        </div>
+
+        <div class="hero-content">
+            <p class="eyebrow">* Virtual Sound Studio</p>
+            <h1>Your Piano.<br><span class="gradient-text">Your Sound.</span></h1>
+            <p class="hero-copy">
+                Four unique instruments. Endless melodies. Play instantly with your keyboard or mouse - choose a theme that matches your mood.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="/page1">
+                    <span class="btn-icon">>></span> Start Playing
+                </a>
+                <a class="btn btn-ghost" href="#pianos">
+                    <span class="btn-icon">v</span> Explore Pianos
+                </a>
+            </div>
+        </div>
+
+        <!-- Mini interactive piano preview -->
+        <div class="hero-piano" id="hero-mini-piano">
+            <div class="mini-key white" data-n="c"></div>
+            <div class="mini-key black" data-n="cs"></div>
+            <div class="mini-key white" data-n="d"></div>
+            <div class="mini-key black" data-n="ds"></div>
+            <div class="mini-key white" data-n="e"></div>
+            <div class="mini-key white" data-n="f"></div>
+            <div class="mini-key black" data-n="fs"></div>
+            <div class="mini-key white" data-n="g"></div>
+            <div class="mini-key black" data-n="gs"></div>
+            <div class="mini-key white" data-n="a"></div>
+            <div class="mini-key black" data-n="as"></div>
+            <div class="mini-key white" data-n="b"></div>
+            <div class="mini-key white" data-n="c2"></div>
+        </div>
+    </section>
+
+    <!-- PIANO CARDS -->
+    <section class="piano-grid" id="pianos">
+        <article class="card card-classic" onclick="location.href='/page1'">
+            <div class="card-icon">P1</div>
+            <h2>Classic Grand</h2>
+            <p>Rich harmonics, warm reverb, and the timeless sound of a concert grand piano.</p>
+            <div class="card-footer">
+                <span class="card-tag">Warm</span>
+                <span class="card-tag">Acoustic</span>
+                <span class="card-arrow">&rarr;</span>
+            </div>
+        </article>
+
+        <article class="card card-neon" onclick="location.href='/page2'">
+            <div class="card-icon">P2</div>
+            <h2>Neon Electric</h2>
+            <p>Punchy FM synthesis with tremolo, stereo chorus, and a bright electric feel.</p>
+            <div class="card-footer">
+                <span class="card-tag">Bright</span>
+                <span class="card-tag">Electric</span>
+                <span class="card-arrow">&rarr;</span>
+            </div>
+        </article>
+
+        <article class="card card-nature" onclick="location.href='/page3'">
+            <div class="card-icon">P3</div>
+            <h2>Forest Melodies</h2>
+            <p>Water droplets, wind chimes, and wooden tones - nature's own instrument.</p>
+            <div class="card-footer">
+                <span class="card-tag">Organic</span>
+                <span class="card-tag">Ambient</span>
+                <span class="card-arrow">&rarr;</span>
+            </div>
+        </article>
+
+        <article class="card card-space" onclick="location.href='/page4'">
+            <div class="card-icon">P4</div>
+            <h2>Cosmic Symphony</h2>
+            <p>Layered synth pads, space reverb, and cosmic shimmer - journey through the stars.</p>
+            <div class="card-footer">
+                <span class="card-tag">Spacey</span>
+                <span class="card-tag">Synth</span>
+                <span class="card-arrow">&rarr;</span>
+            </div>
+        </article>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <div class="feature">
+            <div class="feature-icon">Keys</div>
+            <h3>Keyboard Ready</h3>
+            <p>Use A-W-S-E-D mapping to play like a pro. Zero latency.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">Mobile</div>
+            <h3>Fully Responsive</h3>
+            <p>Play on desktop, tablet, or phone - the layout adapts to your screen.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">Fast</div>
+            <h3>Instant Sound</h3>
+            <p>Web Audio API synthesis - no downloads, no loading. Just play.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>Made with love - Piano Playground</p>
+    </footer>
+</main>
+
+<!-- Mini piano interactivity on homepage -->
+<script>
+(function() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let ctx = null;
+    const freqs = {
+        c: 523.25, cs: 554.37, d: 587.33, ds: 622.25,
+        e: 659.25, f: 698.46, fs: 739.99, g: 783.99,
+        gs: 830.61, a: 880.00, as: 932.33, b: 987.77, c2: 1046.50
+    };
+    document.querySelectorAll('.mini-key').forEach(k => {
+        k.addEventListener('click', () => {
+            if (!ctx) ctx = new AudioContext();
+            if (ctx.state === 'suspended') ctx.resume();
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freqs[k.dataset.n] || 440;
+            g.gain.setValueAtTime(0, now);
+            g.gain.linearRampToValueAtTime(0.25, now + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.7);
+            k.classList.add('pressed');
+            setTimeout(() => k.classList.remove('pressed'), 200);
+        });
+    });
+})();
+</script>
+{% endblock %}

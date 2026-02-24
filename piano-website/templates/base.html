@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Multi-Page Piano{% endblock %}</title>
+    {% if page_num == 'home' %}
+        <link rel="stylesheet" href="{{ url_for('static', path='css/home.css') }}?v={{ asset_version }}">
+    {% else %}
+        <link rel="stylesheet" href="{{ url_for('static', path='css/style' + page_num|string + '.css') }}?v={{ asset_version }}">
+    {% endif %}
+</head>
+<body>
+    <div class="page-navigation">
+        <button onclick="location.href='/'" class="nav-btn">Home</button>
+        <button onclick="location.href='/page1'" class="nav-btn">Piano 1</button>
+        <button onclick="location.href='/page2'" class="nav-btn">Piano 2</button>
+        <button onclick="location.href='/page3'" class="nav-btn">Piano 3</button>
+        <button onclick="location.href='/page4'" class="nav-btn">Piano 4</button>
+    </div>
+    
+    {% block content %}{% endblock %}
+    
+    {% if page_num != 'home' %}<script src="{{ url_for('static', path='js/piano' + page_num|string + '.js') }}?v={{ asset_version }}"></script>{% endif %}
+</body>
+</html>
